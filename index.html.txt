@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>答案之书 · 灵悦版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* 避免NFC触碰时选中文字，体验更接近实体书 */
+        }
+
+        body {
+            background: #ede6d8;  /* 暖灰底纸色，模仿旧书页 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', 'Times New Roman', '宋体', 'SimHei', serif;
+            padding: 20px;
+        }
+
+        /* 书本主体卡片 */
+        .book-card {
+            max-width: 560px;
+            width: 100%;
+            background: #fffdf7;
+            border-radius: 48px 32px 56px 32px;
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(220, 200, 160, 0.3);
+            padding: 32px 24px 44px;
+            transition: all 0.2s ease;
+            text-align: center;
+            backdrop-filter: blur(0px);
+        }
+
+        /* 装饰古书线 */
+        .book-header {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 500;
+            letter-spacing: 6px;
+            color: #b87c4f;
+            background: linear-gradient(135deg, #b87c4f 0%, #dba76c 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 1px rgba(255,245,210,0.8);
+            display: inline-block;
+        }
+
+        .sub {
+            font-size: 12px;
+            color: #bcaa8a;
+            border-top: 1px solid #f0e2cf;
+            display: inline-block;
+            margin-top: 8px;
+            padding-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        .question-hint {
+            color: #9b8a6c;
+            font-size: 14px;
+            margin: 20px 0 12px;
+            font-style: italic;
+            background: #faf5e9;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 答案核心展示区 —— 羊皮纸质感 */
+        .answer-parchment {
+            background: #fef7e6;
+            border-radius: 48px;
+            margin: 12px 0 28px;
+            padding: 48px 18px;
+            border: 1px solid #f1e2cd;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.02), 0 6px 12px -8px rgba(0, 0, 0, 0.1);
+            transition: all 0.25s ease;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .answer-text {
+            font-size: 34px;
+            font-weight: 520;
+            color: #3c2a1f;
+            line-height: 1.4;
+            word-break: break-word;
+            font-family: 'Georgia', 'Times New Roman', '宋体', serif;
+            letter-spacing: 1px;
+            transition: opacity 0.2s ease;
+            text-align: center;
+            padding: 0 8px;
+        }
+
+        /* 按钮组：模仿书签感 */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .btn {
+            border: none;
+            background: #fffaf0;
+            padding: 12px 28px;
+            font-size: 17px;
+            font-family: inherit;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e1cfb0;
+            color: #7a5d3c;
+            font-weight: 450;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(2px);
+        }
+
+        .btn-primary {
+            background: #dbbc87;
+            border-color: #c9a86c;
+            color: #2e241a;
+            box-shadow: 0 4px 10px rgba(180, 130, 70, 0.2);
+            font-weight: 500;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+            background: #cfaa70;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.96);
+            background: #f9efdf;
+        }
+
+        /* NFC 脚注 */
+        .nfc-note {
+            margin-top: 34px;
+            font-size: 11px;
+            color: #c3af8b;
+            border-top: 1px dashed #ede3d0;
+            padding-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .nfc-note span {
+            background: #f9f2e4;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        /* 触碰反馈 */
+        @media (max-width: 520px) {
+            .book-card {
+                padding: 24px 16px 36px;
+            }
+            .answer-text {
+                font-size: 
